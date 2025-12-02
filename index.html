@@ -1,0 +1,135 @@
+<html>
+
+<style type="text/css">
+
+.empty-cell { background:url("empty.gif") no-repeat; width:50px; height:50px;}
+
+.head-cell1 { background:url("head1.gif") no-repeat; width:50px; height:50px;}
+.head-cell1-dead { background:url("head1-dead.gif") no-repeat; width:50px; height:50px;}
+.head-cell1-dead-man { background:url("head1-dead.gif") no-repeat; width:50px; height:50px;}
+.snake-cell1 { background:url("cell-snake1.gif") no-repeat; width:50px; height:50px;}
+.snake-cell1-dig { background:url("cell-snake1-dig.gif") no-repeat; width:50px; height:50px;}
+.snake-cell1-dead { background:url("cell-snake1-dead.gif") no-repeat; width:50px; height:50px;}
+.head-cell1-man { background:url("head1-man.gif") no-repeat; width:50px; height:50px;}
+
+
+.head-cell2 { background:url("head2.gif") no-repeat; width:50px; height:50px;}
+.head-cell2-dead { background:url("head2-dead.gif") no-repeat; width:50px; height:50px;}
+.head-cell2-dead-man { background:url("head2-dead.gif") no-repeat; width:50px; height:50px;}
+.snake-cell2 { background:url("cell-snake2.gif") no-repeat; width:50px; height:50px;}
+.snake-cell2-dig { background:url("cell-snake2-dig.gif") no-repeat; width:50px; height:50px;}
+.snake-cell2-dead { background:url("cell-snake2-dead.gif") no-repeat; width:50px; height:50px;}
+.head-cell2-man { background:url("head2-man.gif") no-repeat; width:50px; height:50px;}
+
+
+.head-cell3 { background:url("head3.gif") no-repeat; width:50px; height:50px;}
+.head-cell3-dead { background:url("head3-dead.gif") no-repeat; width:50px; height:50px;}
+.head-cell3-dead-man { background:url("head3-dead.gif") no-repeat; width:50px; height:50px;}
+.snake-cell3 { background:url("cell-snake3.gif") no-repeat; width:50px; height:50px;}
+.snake-cell3-dig { background:url("cell-snake3-dig.gif") no-repeat; width:50px; height:50px;}
+.snake-cell3-dead { background:url("cell-snake3-dead.gif") no-repeat; width:50px; height:50px;}
+.head-cell3-man { background:url("head3-man.gif") no-repeat; width:50px; height:50px;}
+
+.head-cell4 { background:url("head4.gif") no-repeat; width:50px; height:50px;}
+.head-cell4-dead { background:url("head4-dead.gif") no-repeat; width:50px; height:50px;}
+.head-cell4-dead-man { background:url("head4-dead.gif") no-repeat; width:50px; height:50px;}
+.snake-cell4 { background:url("cell-snake4.gif") no-repeat; width:50px; height:50px;}
+.snake-cell4-dig { background:url("cell-snake4-dig.gif") no-repeat; width:50px; height:50px;}
+.snake-cell4-dead { background:url("cell-snake4-dead.gif") no-repeat; width:50px; height:50px;}
+.head-cell4-man { background:url("head4-man.gif") no-repeat; width:50px; height:50px;}
+
+
+.head-cell5 { background:url("head5.gif") no-repeat; width:50px; height:50px;}
+.head-cell5-dead { background:url("head5-dead.gif") no-repeat; width:50px; height:50px;}
+.head-cell5-dead-man { background:url("head5-dead.gif") no-repeat; width:50px; height:50px;}
+.snake-cell5 { background:url("cell-snake5.gif") no-repeat; width:50px; height:50px;}
+.snake-cell5-dig { background:url("cell-snake5-dig.gif") no-repeat; width:50px; height:50px;}
+.snake-cell5-dead { background:url("cell-snake5-dead.gif") no-repeat; width:50px; height:50px;}
+.head-cell5-man { background:url("head5-man.gif") no-repeat; width:50px; height:50px;}
+
+
+.head-cell6 { background:url("head6.gif") no-repeat; width:50px; height:50px;}
+.head-cell6-dead { background:url("head6-dead.gif") no-repeat; width:50px; height:50px;}
+.head-cell6-dead-man { background:url("head6-dead.gif") no-repeat; width:50px; height:50px;}
+.snake-cell6 { background:url("cell-snake6.gif") no-repeat; width:50px; height:50px;}
+.snake-cell6-dig { background:url("cell-snake6-dig.gif") no-repeat; width:50px; height:50px;}
+.snake-cell6-dead { background:url("cell-snake6-dead.gif") no-repeat; width:50px; height:50px;}
+.head-cell6-man { background:url("head6-man.gif") no-repeat; width:50px; height:50px;}
+
+
+.worm-cell { background:url("spider.gif") no-repeat; width:50px; height:50px;}
+
+
+</style>
+
+<head>
+<script src="snake.js"></script>
+</head>
+
+<body style="background-color: #999999;" onload="hideTables()" onkeydown="return onKeyPress(event)">
+    <table background='board.jpg' border=1 id="tblChooseNumber">
+        <tr>
+            <th colspan="3"><h2>Choisis le nombre de joueurs</h2></th>
+        </tr>
+        <tr>
+            <td onclick="choosePlayersNumber(1)"><img src="1.gif"/></td>
+            <td onclick="choosePlayersNumber(2)"><img src="2.gif"/></td>
+            <td onclick="choosePlayersNumber(3)"><img src="3.gif"/></td>
+        </tr>
+        <tr>
+            <td colspan="3"><a href="rules.html">voir les regles</a></td>
+        </tr>
+    </table>
+    <!-- <table background='board.jpg' border=1 id="tblRule"> -->
+    <!--     <tr> -->
+    <!--         <th colspan="3"><h2>Regles du jeu</h2></th> -->
+    <!--     </tr> -->
+    <!--     <tr> -->
+    <!--         <td>Tu es un serpent dont tu peux choisir la couleur au debut. Pour grandir, tu dois manger des arraignees qui apparaissent chaques deux secondes.Tu peux aussi manger la queue des autres serpents pour les racoursir, mais tu devras la digerer pendant une seconde.Pendant ce temps, tu ne peux rien faire. En plus, tu ne t'agrandis pas en la mangeant.Des que ta longueur depasse sept cases, tu as un enfant.L'enfant est dirige par l ordinateur, mais si tu meurs, c'est toi qui vas le diriger.Pour gagner, il te faut eliminer les autres sortes de serpents; tu dois les bloquer ou les manger.</td> -->
+    <!--         <td></td> -->
+    <!--         <td></td> -->
+    <!--         <td onclick="showRules(false)"></td> -->
+    <!--     </tr> -->
+    <!--     <tr> -->
+    <!-- </table> -->
+    <table border=0 id="tblChooseAvatar">
+        <tr>
+            <th colspan="3"><h2>Joueur <b id="avatarNum">1</b>, choisis ton avatar</h2></th>
+        </tr>
+        <tr>
+            <td id="avatar1" onclick="chooseAvatar(1)"><img src="big-head1.gif"/></td>
+            <td id="avatar2" onclick="chooseAvatar(2)"><img src="big-head2.gif"/></td>
+            <td id="avatar3" onclick="chooseAvatar(3)"><img src="big-head3.gif"/></td>
+        </tr>    
+        <tr>
+            <td id="avatar4" onclick="chooseAvatar(4)"><img src="big-head4.gif"/></td>
+            <td id="avatar5" onclick="chooseAvatar(5)"><img src="big-head5.gif"/></td>
+            <td id="avatar6" onclick="chooseAvatar(6)"><img src="big-head6.gif"/></td>
+        </tr>    
+    </table>
+    
+    <table background='board.jpg' border=1 id="tblChooseLevel">
+        <tr>
+            <th colspan="5"><h2>Choisis le niveau</h2></th>
+        </tr>
+        <tr>
+            <td onclick="chooseLevel(400)"><img src="1s.gif"/></td>
+            <td onclick="chooseLevel(300)"><img src="2s.gif"/></td>
+            <td onclick="chooseLevel(200)"><img src="3s.gif"/></td>
+            <td onclick="chooseLevel(100)"><img src="4s.gif"/></td>
+            <td onclick="chooseLevel(50)" ><img src="5s.gif"/></td>
+        </tr>
+    </table>
+
+    
+    <table border=0 id="tblGame" onkeypress="return onKeyPress(event)">
+       <tr>
+       <td id="ins"></td>
+       <td width="0" id="winner-image"></td>
+       </tr>
+    </table>
+	
+<!--	<input type=button value="start" id="btnStart" onclick="startGame()"/>
+--> 
+</body>
+</html>
